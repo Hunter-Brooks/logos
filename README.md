@@ -57,7 +57,9 @@ BIND/SEVER or mutable topology syntax.
 
 Phase 6 adds no executable fictional syntax. See
 [PHONETICS.md](docs/PHONETICS.md) and [GLYPH_GRAMMAR.md](docs/GLYPH_GRAMMAR.md)
-for the reviewable proposals, limitations, and open aesthetic decisions.
+for the reviewable proposals, limitations, and open aesthetic decisions. To
+design the real lexicon and glyphs, follow
+[LEXICON_CREATION_GUIDE.md](docs/LEXICON_CREATION_GUIDE.md).
 
 Python 3.12+ is required. From the repository root:
 

@@ -75,3 +75,6 @@ diagnostics. No geometric placement may bypass resource or authority checks.
 A graphical editor remains separate future work. It must store node/edge
 semantics and round-trip through typed IR; freehand recognition is out of
 scope.
+
+For the full lexical, phonetic, visual, and stylistic design path, see
+[LEXICON_CREATION_GUIDE.md](./LEXICON_CREATION_GUIDE.md).

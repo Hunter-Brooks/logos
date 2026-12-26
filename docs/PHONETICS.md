@@ -67,3 +67,5 @@ canon and should be reviewed separately.
 
 These questions must remain open; changing a provisional phonetic form does not
 change AST or IR meaning.
+
+For a staged creative workflow, see [LEXICON_CREATION_GUIDE.md](./LEXICON_CREATION_GUIDE.md).
