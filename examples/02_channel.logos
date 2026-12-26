@@ -1,0 +1,5 @@
+# Reallocate power within the available supply, lowering Deep first.
+CHANNEL 18 EU/tick TO domain.001.deep.allocation;
+CHANNEL 42 EU/tick TO domain.001.firmament.allocation;
+ATTUNE domain.001.meridian.calibration TO 0.95;
+INSPECT WITNESS(domain.001.firmament.pressure);

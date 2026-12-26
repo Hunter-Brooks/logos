@@ -1,0 +1,6 @@
+LET reference = RECALL(epoch.714, domain.001.firmament.pressure);
+SUSTAIN restoration EVERY 1 tick FOR 20 tick {
+    WHEN WITNESS(domain.001.firmament.pressure) > reference + 1 kPa {
+        RECONCILE domain.001.firmament.pressure TO reference;
+    };
+} WITH WITNESS(domain.001.lattice.integrity) >= 0.80;

@@ -1,0 +1,3 @@
+SUSTAIN guarded EVERY 1 tick FOR 2 tick {
+    CHANNEL 25 EU/tick TO domain.001.firmament.allocation;
+} WITH WITNESS(domain.001.lattice.integrity) >= 0.99;

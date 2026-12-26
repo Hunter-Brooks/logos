@@ -1,0 +1,5 @@
+# Observe the current condition and its archived reference.
+LET region = DELIMIT(domain.001);
+INSPECT region;
+INSPECT WITNESS(domain.001.firmament.pressure);
+INSPECT RECALL(epoch.714, domain.001.firmament.pressure);

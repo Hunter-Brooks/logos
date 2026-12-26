@@ -1,0 +1,4 @@
+SUSTAIN vigilance EVERY 2 tick FOR 10 tick {
+    RECONCILE domain.001.deep.stress TO 20 SU;
+};
+RELEASE vigilance;
