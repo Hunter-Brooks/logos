@@ -32,7 +32,7 @@ A high-level request may fail even if a manual lower-level plan is possible. v0.
 | Boolean | True or false | yes |
 | Identifier | Domain/system/node reference | resolved, distinct kinds |
 
-Use no implicit conversions across dimensions. v0.1 quantities: EU/tick (energy delivery rate), K (temperature), kPa (pressure), SU (abstract stress unit), tick (time), and dimensionless fractions (0..1). SU is a simulation abstraction, not a real engineering unit. All comparisons and addition/subtraction require identical units; multiplication/division by scalar supported. Division by zero and non-finite values fail validation. Boolean logic does not coerce numbers. Boolean comparisons permit equality/inequality only. Arithmetic is defined only for scalar/measure operands, and domain values may only be bound or inspected. Measure divided by scalar returns the same measure; scalar divided by measure and measure-by-measure arithmetic other than same-dimension addition/subtraction are deferred.
+Use no implicit conversions across dimensions. v0.1 quantities: EU/tick (energy delivery rate), WU and WU/tick (water storage and flow), GU and GU/tick (Anchor displacement and correction/load), K (temperature), kPa (pressure), SU (abstract stress unit), tick (time), and dimensionless fractions (0..1). SU is a simulation abstraction, not a real engineering unit. All comparisons and addition/subtraction require identical units; multiplication/division by scalar supported. Division by zero and non-finite values fail validation. Boolean logic does not coerce numbers. Boolean comparisons permit equality/inequality only. Arithmetic is defined only for scalar/measure operands, and domain values may only be bound or inspected. Measure divided by scalar returns the same measure; scalar divided by measure and measure-by-measure arithmetic other than same-dimension addition/subtraction are deferred.
 
 ## Verbs and scope
 
@@ -43,11 +43,11 @@ Use no implicit conversions across dimensions. v0.1 quantities: EU/tick (energy 
 | DELIMIT | establish bounded domain | existing named domain reference; dynamic geometry later |
 | BIND | establish a relationship | represented internally by channel allocation; general relation creation later |
 | SEVER | remove relationship | general topology changes later |
-| CHANNEL | direct a resource | set nonnegative per-domain allocation to Firmament or Deep |
+| CHANNEL | direct a resource | set nonnegative per-domain allocation to Firmament, Deep, Wellspring, Anchor, Veil, Choir, Archive, or Loom |
 | ATTUNE | synchronize processes | set Meridian calibration level within 0..1 |
 | IMPOSE | establish a constraint | WITH guard on an expression; no standalone global constraint initially |
 | RECONCILE | resolve a state divergence | bounded planner for a supported field and target |
-| RECALL | retrieve recorded state | named immutable reference snapshot |
+| RECALL | retrieve recorded state | named immutable reference snapshot gated by Archive availability, record integrity, and field presence |
 | SUSTAIN | maintain expression | persistent periodic job, bounded lifetime |
 | RELEASE | terminate active expression | remove named job; does not undo prior physical effects |
 
@@ -63,7 +63,7 @@ LET creates immutable, lexically scoped bindings. Top-level lets are evaluated i
 
 ## State and constraints
 
-WITNESS returns a typed scalar/measure for a defined path in v0.1, timestamp/provenance is runtime metadata. RECALL returns the corresponding reference quantity, not a command to overwrite state. SUSTAIN job guard is checked every tick. WITH constraints check the proposed control projection plus the next deterministic state; failure rejects the whole candidate job action set for that tick. They do not guarantee all future conditions, and cannot promise protection from external changes.
+WITNESS returns a typed scalar/measure for a defined path in v0.1, timestamp/provenance is runtime metadata. Veil may reject current-state reads with `E_OBSCURED` below the modeled clarity threshold; it does not affect archived RECALL. RECALL returns the corresponding reference quantity, not a command to overwrite state. SUSTAIN job guard is checked every tick. WITH constraints check the proposed control projection plus the next deterministic state; failure rejects the whole candidate job action set for that tick. They do not guarantee all future conditions, and cannot promise protection from external changes.
 
 Example in placeholder syntax:
 

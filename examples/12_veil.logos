@@ -1,0 +1,4 @@
+# Run this against --scenario veil-obscured.
+CHANNEL 3 EU/tick TO domain.001.veil.allocation;
+INSPECT WITNESS(domain.001.veil.clarity);
+INSPECT WITNESS(domain.001.firmament.pressure);

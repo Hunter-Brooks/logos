@@ -1,0 +1,4 @@
+# Use against --scenario choir-desync to suppress local phase drift.
+CHANNEL 6 EU/tick TO domain.001.choir.allocation;
+INSPECT WITNESS(domain.001.choir.coherence);
+INSPECT WITNESS(domain.001.choir.phase);

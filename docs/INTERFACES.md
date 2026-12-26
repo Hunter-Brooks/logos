@@ -13,14 +13,14 @@ All are representations of the same semantic operations. Authority is runtime co
 
 ## MVP: instrumental interface
 
-Target commands (proposed):
+MVP commands (implemented in Phase 4):
 
 - `logos init --world <path> [--scenario base|scarcity|disconnected|degraded-sync|missing-epoch]`: create fresh snapshot, refuse overwrite.
 - `logos run <file> --world <path> [--actor caretaker] [--json]`: parse, validate, execute statements; no implicit time.
 - `logos check <file> --world <path> [--actor caretaker] [--json]`: no mutation; static validation only, no guarantee of runtime success.
 - `logos step <ticks> --world <path> [--json]`: advance deterministic scheduler (trusted local simulator command).
 - `logos status --world <path> [--json]`: current telemetry and active jobs (trusted local diagnostic command).
-- `logos repl --world <path> [--actor caretaker]`: optional after core CLI; multiline brace-aware entry or explicit :step, :status, :quit.
+- A REPL remains optional after the core CLI and is not implemented.
 
 Use argparse and no GUI. Exit 0 success, 2 command/parse/static/runtime rejection, 1 storage/internal failure. step returns success when clock advances even with job rejection events. JSON output a stable envelope containing success, events, errors and tick; human diagnostics on stderr; no debug noise in JSON mode. Actor selection is a simulation convenience, not production security.
 

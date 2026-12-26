@@ -1,0 +1,4 @@
+# Allocate correction energy while the drift fixture accumulates load.
+CHANNEL 2 EU/tick TO domain.001.anchor.allocation;
+INSPECT WITNESS(domain.001.anchor.correction);
+INSPECT WITNESS(domain.001.anchor.displacement);

@@ -1,0 +1,4 @@
+# Use against --scenario loom-fractured to stabilize the domain link.
+CHANNEL 1 EU/tick TO domain.002.loom.allocation;
+INSPECT WITNESS(domain.002.loom.integrity);
+INSPECT WITNESS(domain.002.loom.link_count);

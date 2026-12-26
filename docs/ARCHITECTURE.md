@@ -20,21 +20,26 @@ logos/
       ast.py
       parser.py
       types.py
-      checker.py
+      checker.py              # includes typed lowering
       ir.py
-      lowering.py
     runtime/
       context.py
       executor.py
       planner.py
-      scheduler.py
+      controls.py
       authority.py
+      scheduler.py
+      state.py
+      repository.py
+    design/
+      lexicon.py
+      geometry.py
+      corpus.py
     simulation/
       model.py
       topology.py
       dynamics.py
       scenarios.py
-      repository.py
   tests/
     unit/
     integration/
@@ -48,10 +53,10 @@ Python 3.12+, stdlib only initially. Prefer dataclasses, Enum, Decimal, pathlib,
 Text frontend → lexer → AST parser → checker/lowering → typed IR → execution engine → planner/authority/scheduler → simulation API → state storage.
 
 - AST: immutable syntax nodes with spans, no simulation references.
-- Checker: type/path schema and binding checks, no mutation. Lower to IR with resolved static units and stable IDs, not arbitrary strings or Python eval.
+- Checker: type/path schema and binding checks, no mutation. It lowers to IR with resolved static units and stable IDs, not arbitrary strings or Python eval.
 - IR: serializable typed operations/conditions, versioned and independent of source representation.
 - Simulation: pure next-state computation and explicit state commit; no dependency on lexer/AST.
-- Planner: converts intent to finite actuator plan via pure prediction; no mutations.
+- Planner: converts intent to a finite actuator plan via pure prediction; no mutations.
 - Executor: statements, transaction boundaries, diagnostics and events.
 - Scheduler: persisted jobs, tick admission, conflict arbitration, proposal guard revalidation.
 - Authority: pure policy checks with captured identity, current permission data and requested actions.
@@ -61,7 +66,14 @@ Proposed contracts (not code): tokenize(source) → tokens; parse(tokens) → Pr
 
 ## Persistence
 
-JSON snapshot, schema_version=1 and IR version=1. Canonical Decimal values stored as strings, integer tick counters, booleans literal. Store domain IDs, adjacency, state and control fields, node availability, reference snapshots, actor scopes/priorities, active jobs (typed IR body/guard, captured bindings, owner, registration tick, schedule/end tick), and event sequence counter. Store observations/events as command output; no unbounded history in snapshot. No pickle. Validate required fields, unique IDs, numeric ranges, graph links, supported versions and IR whitelist before loading; allow standing allocations > currently available supply due to damage. Reject unknown schema versions without partial restore. On save use temp file in same directory, flush/fsync then atomic replace. Refuse overwrite on init; single process use only, no concurrent writers in MVP. Storage failure leaves prior snapshot intact where possible and is reported clearly.
+JSON snapshot, schema_version=7 and IR version=1. Earlier versions are
+rejected explicitly because they lack the complete Phase 5 subsystem state. Canonical Decimal values are stored
+as strings, integer tick counters and booleans literal. Store domain IDs,
+adjacency, state and control fields (including Wellspring), node availability,
+reference snapshots, actor scopes/priorities, active jobs (typed IR body/guard,
+captured bindings, owner, registration tick, schedule/end tick), and event
+sequence counter. Store observations/events as command output; no unbounded
+history in snapshot. No pickle. Validate required fields, unique IDs, numeric ranges, graph links, supported versions and IR whitelist before loading; allow standing allocations > currently available supply due to damage. Reject unknown schema versions without partial restore. On save use temp file in same directory, flush/fsync then atomic replace. Refuse overwrite on init; single process use only, no concurrent writers in MVP. Storage failure leaves prior snapshot intact where possible and is reported clearly.
 
 Round-trip snapshots preserve all simulation state, active schedules and actor config. JSON deterministic ordering and encoding; no wall-clock timestamps or machine-specific data in goldens. Store state only, not parser internals. Actor config is trusted local test input.
 

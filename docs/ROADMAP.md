@@ -2,6 +2,15 @@
 
 The design package is phase 0. Each phase is a reviewable checkpoint, not a request to implement everything at once. The MVP ends at phase 4.
 
+**Checkpoint status:** All named Phase 5 subsystems—Wellspring, Anchor, Veil,
+Choir, Archive, and Loom—are implemented
+and awaiting review. The headless MVP remains passing A01–A32, Wellspring adds
+A33–A38, Anchor adds A39–A44, Veil adds A45–A50, and Choir adds A51–A56.
+Archive adds A57–A62, and Loom adds A63–A68.
+Phase 6 is at a design review checkpoint: provisional precise phonetics and
+abstract geometric grammar are implemented as non-runtime tooling; no invented
+spelling is accepted by the executable lexer.
+
 | Phase | Deliverable | Dependencies |
 |---|---|---|
 | 0 | Doctrine, specification, examples, acceptance matrix | complete (documentation) |
@@ -31,11 +40,21 @@ Implement SUSTAIN, WHEN, WITH, RELEASE, schedule/capture semantics, conflicts, g
 
 ## Phase 5 — Beyond MVP
 
-Explore other subsystems (Wellspring, Veil, Anchor, Choir, Archive, Loom), richer geometry, continuous constraints, vector/field types, user-defined expressions and cross-domain routing. Evaluate emergence rather than adding powers. Each capability needs explicit resources and constraints.
+Wellspring, Anchor, Veil, Choir, Archive, and Loom are implemented. Further
+exploration includes richer geometry, continuous constraints, vector/field
+types, user-defined expressions and cross-domain routing. Evaluate emergence
+rather than adding powers. Each capability needs explicit resources and
+constraints.
 
 ## Phase 6 — In-world language
 
 Invent lexicon, phonetics, written glyph grammar, and geometric notation that faithfully maps to IR. Develop corpus of complete, partial, corrupted and obsolete inscriptions. Consider parser and graphical editor separately. Do not lock in invented vocabulary until user reviews.
+
+The first checkpoint contains a provisional compact lexicon, reversible
+identifier design spelling, abstract node/edge glyph roles, and complete,
+partial, corrupt, and obsolete corpus states. Runtime syntax and persistence
+schemas are unchanged. Final vocabulary, pronunciation, visual aesthetic,
+parser, and editor remain review-gated.
 
 ## Phase 7 — Interfaces and integration
 

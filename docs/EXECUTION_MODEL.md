@@ -52,7 +52,11 @@ Use stable codes plus message, source span (when available), tick, actor/job, pa
 | E_CONSTRAINT | projected guard fails |
 | E_JOB | duplicate/unknown job or schedule violation |
 | E_STORAGE | invalid or unsupported snapshot |
+| E_OBSCURED | current observation blocked by modeled Veil clarity |
+| E_DESYNC | multi-domain job rejected by Choir coherence |
+| E_LINK | multi-domain job rejected by unusable Loom connectivity |
 | E_LIMIT | input or resource bound exceeded |
+| E_UNSUPPORTED | valid construct whose execution belongs to a later phase |
 
 Events distinguish request accepted, job registered/released/expired, observation, job rejected, tick advanced. Expose structured JSON and human-readable summaries. Acceptance is not proof of physical success: report measured divergence separately.
 

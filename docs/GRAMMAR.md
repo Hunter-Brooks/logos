@@ -32,7 +32,7 @@ atom         = number, [ unit ] | "true" | "false" | ident | "(", expression, ")
              | "WITNESS", "(", path, ")"
              | "RECALL", "(", path, ",", path, ")" ;
 tick_literal = positive_integer, "tick" ;
-unit         = "EU/tick" | "K" | "kPa" | "SU" | "tick" ;
+unit         = "EU/tick" | "WU" | "WU/tick" | "GU" | "GU/tick" | "K" | "kPa" | "SU" | "tick" ;
 path         = ident, ".", segment, { ".", segment } ;
 segment      = ident | digits ;
 ident        = lower, { lower | digit | "_" } ;
@@ -40,15 +40,15 @@ number       = digits, [ ".", digits ] ;
 digits       = digit, { digit } ;
 ```
 
-Tokenizer: longest-match for comparators and EU/tick; a numeric segment immediately after dot in an existing path is a segment (preserve leading zeros). A decimal literal begins with digits outside a path. No scientific notation, exponent, percent literals, strings, escape sequences, or arbitrary host calls. Identifiers must not be unit tokens or reserved true/false. Source spans include 1-based line and column. Reject illegal tokens and trailing input; never use eval/exec.
+Tokenizer: longest-match for comparators, EU/tick, WU/tick and GU/tick; a numeric segment immediately after dot in an existing path is a segment (preserve leading zeros). A decimal literal begins with digits outside a path. No scientific notation, exponent, percent literals, strings, escape sequences, or arbitrary host calls. Identifiers must not be unit tokens or reserved true/false. Source spans include 1-based line and column. Reject illegal tokens and trailing input; never use eval/exec.
 
 ## Semantic restrictions
 
-- All channel targets are path `domain.<id>.<firmament|deep>.allocation`; value is EU/tick.
+- CHANNEL targets may be `domain.<id>.<firmament|deep|wellspring|anchor|veil|choir|archive|loom>.allocation`; value is EU/tick.
 - ATTUNE target `domain.<id>.meridian.calibration`; unitless range 0..1.
 - RECONCILE supports pressure or stress only; a known but unsupported physical field is rejected at execution with E_UNRESOLVABLE; desired value must have matching units.
 - DELIMIT accepts an existing domain path; domain bindings are inspectable, not interpolatable into paths in v0.1.
-- RECALL first argument is epoch ID (`epoch.714`); second is observed state path. No implicit fallback to current state.
+- RECALL first argument is epoch ID (`epoch.714`); second is an archived field (`firmament.pressure`, `firmament.temperature`, or `deep.stress`). Archive availability and record integrity must permit retrieval. No implicit fallback to current state.
 - WITNESS and INSPECT have no write effect. INSPECT emits typed observation payload or bound domain representation.
 - LET identifiers are unique per program, jobs globally unique in world state. No nested SUSTAIN, no LET inside jobs, no RELEASE inside jobs. No empty job or WHEN body.
 - EVERY and FOR are positive integer ticks; EVERY <= FOR; limits in execution model.

@@ -1,0 +1,7 @@
+LET target = RECALL(epoch.714, domain.001.firmament.pressure);
+
+SUSTAIN pressure_watch EVERY 1 tick FOR 5 tick {
+    WHEN WITNESS(domain.001.firmament.pressure) > target + 1 kPa {
+        RECONCILE domain.001.firmament.pressure TO target;
+    };
+} WITH WITNESS(domain.001.lattice.integrity) >= 0.80;

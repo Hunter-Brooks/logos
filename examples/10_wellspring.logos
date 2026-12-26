@@ -1,0 +1,4 @@
+# Request the Wellspring regulator to consume 10 EU/tick.
+CHANNEL 10 EU/tick TO domain.001.wellspring.allocation;
+INSPECT WITNESS(domain.001.wellspring.flow);
+INSPECT WITNESS(domain.001.wellspring.reserve);

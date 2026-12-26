@@ -1,0 +1,4 @@
+# Run against --scenario archive-degraded to observe Archive availability.
+CHANNEL 3 EU/tick TO domain.001.archive.allocation;
+INSPECT WITNESS(domain.001.archive.available);
+INSPECT RECALL(epoch.714, domain.001.firmament.pressure);

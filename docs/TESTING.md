@@ -35,4 +35,6 @@ python -m logos step 5 --world /tmp/logos-demo.json --json
 python -m logos status --world /tmp/logos-demo.json
 ```
 
-Use a fresh temporary path (Windows users may choose a local temp directory). Target commands are planned, not executable in this design ZIP. Tests should run on Windows and POSIX; no shell-dependent core logic. Copilot should report tests honestly if tooling is unavailable.
+Use a fresh temporary path (Windows users may choose a local temp directory).
+These commands are implemented in Phase 4. Tests run on Windows and POSIX with
+no shell-dependent core logic.
